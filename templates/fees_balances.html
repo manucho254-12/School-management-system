@@ -1,0 +1,10 @@
+{% extends 'base.html' %}{% block content %}
+<h1>Balance Tracking</h1>
+<form class="toolbar" method="get"><select name="class_id"><option value="">All classes</option>{% for c in classes %}<option value="{{ c.id }}" {{ 'selected' if c.id==class_id }}>{{ c.name }}</option>{% endfor %}</select>
+<label style="margin:0"><input type="checkbox" name="owing" value="1" style="width:auto" {{ 'checked' if owing_only }}> Owing only</label><button class="btn btn-light">Filter</button><span class="sp"></span>
+<a class="btn btn-light" href="{{ request.full_path }}&format=csv">CSV</a><a class="btn btn-light" href="{{ request.full_path }}&format=pdf">PDF</a></form>
+<div class="grid g4"><div class="stat"><div class="n">{{ totals.billed|money }}</div><div class="l">Billed</div></div><div class="stat ok"><div class="n">{{ totals.paid|money }}</div><div class="l">Paid</div></div><div class="stat bad"><div class="n">{{ totals.balance|money }}</div><div class="l">Balance</div></div></div><br>
+<div class="card table-wrap"><table class="data"><tr><th>Adm No</th><th>Student</th><th>Class</th><th>Billed</th><th>Paid</th><th>Balance</th><th></th></tr>
+{% for r in rows %}<tr><td>{{ r.admission_no }}</td><td>{{ r.name }}</td><td>{{ r.class_name or '' }}</td><td>{{ r.billed|money }}</td><td>{{ r.paid|money }}</td><td><b style="color:{{ '#dc2626' if r.balance > 0 else '#16a34a' }}">{{ r.balance|money }}</b></td><td><a class="btn btn-sm" href="{{ url_for('fees_collect', student_id=r.id) }}">Pay</a></td></tr>{% else %}<tr><td colspan="7" class="muted">No data.</td></tr>{% endfor %}</table></div>
+<form method="post" action="{{ url_for('fee_reminders') }}" data-confirm="Send reminders to all parents with balances?"><button class="btn btn-ok">Send balance reminders (SMS/Email)</button></form>
+{% endblock %}

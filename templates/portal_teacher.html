@@ -1,0 +1,19 @@
+{% extends 'base.html' %}{% block content %}
+<h1>Teacher Portal</h1>
+{% if teacher %}<p>Welcome, <b>{{ teacher.first_name }} {{ teacher.last_name }}</b> ({{ teacher.teacher_no }})</p>
+{% else %}<div class="flash warning">Your account is not linked to a teacher profile yet. Ask the administrator to link it.</div>{% endif %}
+<div class="card"><h2>Quick actions</h2>
+<a class="btn" href="{{ url_for('student_attendance_page') }}">Record attendance</a>
+<a class="btn" href="{{ url_for('marks_entry') }}">Enter marks</a>
+<a class="btn" href="{{ url_for('module_add', key='assignments') }}">Upload assignment</a>
+<a class="btn" href="{{ url_for('timetable_view') }}">View timetable</a>
+<a class="btn" href="{{ url_for('message_compose') }}">Communicate with parents</a></div>
+<div class="grid g2">
+<div class="card"><h2>Today's lessons</h2>
+{% for l in lessons %}<p><b>P{{ l.period_no }}</b> {{ l.start_time|tshort }} – {{ l.subject_name }} ({{ l.class_name }})</p>{% else %}<p class="muted">No lessons today.</p>{% endfor %}</div>
+<div class="card"><h2>My classes & subjects</h2>
+{% for a in allocations %}<p>{{ a.subject_name }} – {{ a.class_name }} <span class="badge">{{ a.lessons_per_week }}/wk</span></p>{% else %}<p class="muted">No allocations.</p>{% endfor %}</div>
+<div class="card"><h2>Announcements</h2>{% for a in announcements %}<p><b>{{ a.title }}</b><br>{{ a.message[:140] }}</p>{% else %}<p class="muted">None.</p>{% endfor %}</div>
+<div class="card"><h2>Upcoming events</h2>{% for e in events %}<p><b>{{ e.event_date|fdate }}</b> {{ e.title }}</p>{% else %}<p class="muted">None.</p>{% endfor %}</div>
+</div>
+{% endblock %}

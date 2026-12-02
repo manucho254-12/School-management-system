@@ -1,0 +1,6 @@
+{% extends 'base.html' %}{% block content %}
+<h1>Fee Payments & Receipts</h1>
+<form class="toolbar" method="get"><input name="q" placeholder="Search receipt, name, adm no" value="{{ q }}"><button class="btn btn-light">Search</button><span class="sp"></span><a class="btn btn-light" href="{{ url_for('fees_payments', format='csv', q=q) }}">CSV</a><a class="btn btn-light" href="{{ url_for('fees_payments', format='pdf', q=q) }}">PDF</a></form>
+<div class="card table-wrap"><table class="data"><tr><th>Receipt</th><th>Date</th><th>Student</th><th>Amount</th><th>Method</th><th></th></tr>
+{% for p in payments %}<tr><td>{{ p.receipt_no }}</td><td>{{ p.paid_on|fdate }}</td><td>{{ p.student }} <small class="muted">{{ p.admission_no }}</small></td><td>{{ p.amount|money }}</td><td>{{ p.method }}</td><td><a class="btn btn-sm" href="{{ url_for('fee_receipt', pid=p.id) }}">Receipt</a></td></tr>{% else %}<tr><td colspan="6" class="muted">No payments.</td></tr>{% endfor %}</table></div>
+{% endblock %}

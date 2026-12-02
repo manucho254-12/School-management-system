@@ -1,0 +1,9 @@
+{% extends 'base.html' %}{% block content %}
+<h1>Results, Ranking & Position</h1>
+<form class="toolbar" method="get"><select name="exam_id" required><option value="">Exam...</option>{% for e in exams %}<option value="{{ e.id }}" {{ 'selected' if e.id==exam_id }}>{{ e.name }}</option>{% endfor %}</select>
+<select name="class_id"><option value="">All classes</option>{% for c in classes %}<option value="{{ c.id }}" {{ 'selected' if c.id==class_id }}>{{ c.name }}</option>{% endfor %}</select><button class="btn btn-light">Show</button>
+{% if exam %}<span class="sp"></span><a class="btn btn-light" href="{{ request.full_path }}&format=csv">CSV</a><a class="btn btn-light" href="{{ request.full_path }}&format=pdf">PDF</a>{% endif %}</form>
+{% if exam %}<div class="card table-wrap"><h2>{{ exam.name }} (out of {{ exam.max_score }} per subject)</h2><table class="data"><thead><tr><th>Pos</th><th>Adm No</th><th>Student</th>{% for s in subjects %}<th>{{ s }}</th>{% endfor %}<th>Total</th><th>Avg %</th><th>Grade</th></tr></thead><tbody>
+{% for r in results %}<tr><td><b>{{ r.rank }}</b></td><td>{{ r.admission_no }}</td><td>{{ r.name }}</td>{% for s in subjects %}<td>{% if s in r.subjects %}{{ r.subjects[s][0] }} <small class="muted">{{ r.subjects[s][1] }}</small>{% else %}-{% endif %}</td>{% endfor %}<td><b>{{ r.total }}</b></td><td>{{ r.average }}</td><td><span class="badge">{{ r.grade }}</span></td></tr>
+{% else %}<tr><td colspan="{{ subjects|length + 6 }}" class="muted center">No marks entered yet.</td></tr>{% endfor %}</tbody></table></div>{% endif %}
+{% endblock %}

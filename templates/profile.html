@@ -1,0 +1,20 @@
+{% extends 'base.html' %}{% block content %}
+<h1>My Profile</h1>
+<div class="grid g2">
+<div class="card"><h2>Details</h2>
+<form method="post" enctype="multipart/form-data"><input type="hidden" name="action" value="details">
+<div class="form-grid">
+<div><label>Full name</label><input name="full_name" value="{{ user.full_name }}" required></div>
+<div><label>Email</label><input name="email" value="{{ user.email or '' }}"></div>
+<div><label>Phone</label><input name="phone" value="{{ user.phone or '' }}"></div>
+<div><label>Photo</label><input type="file" name="photo" accept="image/*"></div>
+<div><label>Username</label><input value="{{ user.username }}" disabled></div>
+<div><label>Role</label><input value="{{ user.role }}" disabled></div></div><br>
+<button class="btn">Save profile</button></form></div>
+<div class="card"><h2>Change password</h2>
+<form method="post"><input type="hidden" name="action" value="password">
+<div class="form-grid"><div class="full"><label>Current password</label><input type="password" name="current" required></div>
+<div><label>New password</label><input type="password" name="new" required></div>
+<div><label>Confirm</label><input type="password" name="confirm" required></div></div><br>
+<button class="btn">Change password</button></form></div></div>
+{% endblock %}

@@ -1,0 +1,7 @@
+{% extends 'base.html' %}{% block content %}
+<div class="doc"><div class="head"><h1>{{ school.name }}</h1><h2>ACADEMIC TRANSCRIPT</h2></div>
+<p><b>{{ student.first_name }} {{ student.last_name }}</b> · Adm No {{ student.admission_no }} · {{ student.class_name }}</p>
+{% for c in cards %}<h3>{{ c.exam.name }}</h3><table class="data"><tr><th>Subject</th><th>Score</th><th>%</th><th>Grade</th></tr>{% for r in c.rows %}<tr><td>{{ r.subject }}</td><td>{{ r.score }}</td><td>{{ r.percent }}</td><td>{{ r.grade }}</td></tr>{% endfor %}</table>
+{% if c.summary %}<p>Average {{ c.summary.average }}% · Grade {{ c.summary.grade }} · Position {{ c.summary.rank }}/{{ c.class_size }}</p>{% endif %}{% else %}<p class="muted">No exam results yet.</p>{% endfor %}</div>
+<p class="center no-print"><button class="btn" onclick="window.print()">Print</button> <a class="btn btn-light" href="{{ url_for('transcript', sid=student.id, format='pdf') }}">Download PDF</a></p>
+{% endblock %}

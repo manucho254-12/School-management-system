@@ -1,0 +1,5 @@
+{% extends 'base.html' %}{% block content %}
+<h1>{{ title }}</h1>
+<div class="grid g4">{% for l, v in cards %}<div class="stat"><div class="n">{{ v }}</div><div class="l">{{ l }}</div></div>{% endfor %}</div><br>
+<div class="card"><h2>Quick links</h2>{% for l, u in links %}<a class="btn" style="margin:4px" href="{{ u }}">{{ l }}</a>{% endfor %}</div>
+{% endblock %}

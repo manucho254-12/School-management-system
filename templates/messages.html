@@ -1,0 +1,6 @@
+{% extends 'base.html' %}{% block content %}
+<h1>Messages</h1>
+<div class="toolbar"><a class="btn {{ 'btn-light' if box!='inbox' }}" href="{{ url_for('messages_inbox') }}">Inbox</a><a class="btn {{ 'btn-light' if box!='sent' }}" href="{{ url_for('messages_inbox', box='sent') }}">Sent</a><span class="sp"></span><a class="btn btn-ok" href="{{ url_for('message_compose') }}">+ New message</a></div>
+<div class="card table-wrap"><table class="data"><tr><th>{{ 'To' if box=='sent' else 'From' }}</th><th>Subject</th><th>Date</th><th></th></tr>
+{% for m in rows %}<tr><td>{{ m.other }}</td><td>{% if box=='inbox' and not m.is_read %}<b>{{ m.subject or '(no subject)' }}</b>{% else %}{{ m.subject or '(no subject)' }}{% endif %}</td><td>{{ m.sent_at }}</td><td><a class="btn btn-sm" href="{{ url_for('message_view', mid=m.id) }}">Open</a></td></tr>{% else %}<tr><td colspan="4" class="muted">No messages.</td></tr>{% endfor %}</table></div>
+{% endblock %}

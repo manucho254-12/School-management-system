@@ -1,0 +1,11 @@
+{% extends 'base.html' %}{% block content %}
+<h1>School Profile & Settings</h1>
+<div class="card"><form method="post" enctype="multipart/form-data"><div class="form-grid">
+<div><label>School name</label><input name="name" value="{{ profile.name }}" required></div><div><label>Motto</label><input name="motto" value="{{ profile.motto or '' }}"></div>
+<div><label>Address</label><input name="address" value="{{ profile.address or '' }}"></div><div><label>Phone</label><input name="phone" value="{{ profile.phone or '' }}"></div>
+<div><label>Email</label><input name="email" value="{{ profile.email or '' }}"></div><div><label>Website</label><input name="website" value="{{ profile.website or '' }}"></div>
+<div><label>Principal</label><input name="principal" value="{{ profile.principal or '' }}"></div><div><label>Logo</label><input type="file" name="logo" accept="image/*"></div>
+<div><label>Pass mark (%)</label><input type="number" name="pass_mark" value="{{ profile.pass_mark }}"></div><div><label>Library fine per day (KES)</label><input type="number" step="0.01" name="fine_per_day" value="{{ profile.fine_per_day }}"></div>
+<div><label>Default loan days</label><input type="number" name="loan_days" value="{{ profile.loan_days }}"></div></div><br><button class="btn">Save</button></form></div>
+<div class="card"><h2>Other settings</h2><a class="btn btn-light" href="{{ url_for('module_list', key='academic_years') }}">Academic years</a> <a class="btn btn-light" href="{{ url_for('module_list', key='terms') }}">Terms / semesters</a> <a class="btn btn-light" href="{{ url_for('module_list', key='classes') }}">Classes</a> <a class="btn btn-light" href="{{ url_for('module_list', key='streams') }}">Streams</a> <a class="btn btn-light" href="{{ url_for('module_list', key='subjects') }}">Subjects</a> <a class="btn btn-light" href="{{ url_for('module_list', key='grading_scale') }}">Grading system</a></div>
+{% endblock %}

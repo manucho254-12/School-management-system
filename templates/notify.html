@@ -1,0 +1,9 @@
+{% extends 'base.html' %}{% block content %}
+<h1>Send SMS / Email Notifications</h1>
+<div class="card"><form method="post"><div class="form-grid"><div><label>Audience</label><select name="audience"><option value="parents">All parents</option><option value="class_parents">Parents of a class</option><option value="teachers">All teachers</option><option value="staff">Support staff</option></select></div>
+<div><label>Class (for class parents)</label><select name="class_id"><option value="">--</option>{% for c in classes %}<option value="{{ c.id }}">{{ c.name }}</option>{% endfor %}</select></div>
+<div><label>Channel</label><select name="channel"><option value="both">SMS & Email</option><option value="sms">SMS only</option><option value="email">Email only</option></select></div>
+<div><label>Subject</label><input name="subject"></div><div class="full"><label>Message</label><textarea name="message" rows="4" required></textarea></div></div><br><button class="btn">Send</button>
+<p class="muted">Status "Logged" means SMS/SMTP keys are not configured; the message is stored only.</p></form></div>
+<div class="card table-wrap"><h2>Recent notifications</h2><table class="data"><tr><th>When</th><th>To</th><th>Channel</th><th>Message</th><th>Status</th></tr>{% for n in history %}<tr><td>{{ n.created_at }}</td><td>{{ n.recipient }}</td><td>{{ n.channel }}</td><td>{{ n.message[:80] }}</td><td>{{ n.status }}</td></tr>{% else %}<tr><td colspan="5" class="muted">None</td></tr>{% endfor %}</table></div>
+{% endblock %}

@@ -1,0 +1,18 @@
+{% extends 'base.html' %}{% block content %}
+<h1>{{ student.first_name }} {{ student.last_name }}</h1>
+<p class="muted">{{ student.class_name or '' }} · Admission {{ student.admission_no }} · ID {{ student.student_id }}</p>
+<div class="grid g4"><div class="stat"><div class="n">{{ attendance_pct if attendance_pct is not none else 'n/a' }}</div><div class="l">Attendance %</div></div>
+<div class="stat"><div class="n">{{ fees.billed|money }}</div><div class="l">Fees billed</div></div>
+<div class="stat ok"><div class="n">{{ fees.paid|money }}</div><div class="l">Paid</div></div>
+<div class="stat bad"><div class="n">{{ fees.balance|money }}</div><div class="l">Balance</div></div></div><br>
+<div class="grid g2">
+<div class="card"><h2>Results & report cards</h2>{% for e in exams %}<p>{{ e.name }} – <a href="{{ url_for('report_card', sid=student.id, eid=e.id) }}">Report card</a> · <a href="{{ url_for('report_card', sid=student.id, eid=e.id, format='pdf') }}">PDF</a></p>{% else %}<p class="muted">No results yet.</p>{% endfor %}
+<a href="{{ url_for('transcript', sid=student.id) }}">Full transcript →</a></div>
+<div class="card"><h2>Fee payments</h2>{% for p in payments %}<p>{{ p.paid_on|fdate }} – {{ p.amount|money }} <a href="{{ url_for('fee_receipt', pid=p.id) }}">{{ p.receipt_no }}</a></p>{% else %}<p class="muted">No payments.</p>{% endfor %}</div>
+<div class="card"><h2>Attendance records (last 30)</h2><div class="table-wrap"><table class="data"><tr><th>Date</th><th>Status</th><th>Remark</th></tr>
+{% for a in attendance %}<tr><td>{{ a.att_date|fdate }}</td><td><span class="badge {{ 'ok' if a.status in ['Present','Late'] else 'bad' }}">{{ a.status }}</span></td><td>{{ a.remarks or '' }}</td></tr>{% else %}<tr><td colspan="3" class="muted">None</td></tr>{% endfor %}</table></div></div>
+<div class="card"><h2>Timetable & school info</h2><a class="btn btn-sm" href="{{ url_for('timetable_view', class_id=student.class_id) }}">View timetable</a>
+<a class="btn btn-sm btn-light" href="{{ url_for('module_list', key='homework') }}">Homework</a>
+<a class="btn btn-sm btn-light" href="{{ url_for('module_list', key='announcements') }}">Announcements</a>
+<a class="btn btn-sm btn-light" href="{{ url_for('message_compose') }}">Message teachers</a></div></div>
+{% endblock %}

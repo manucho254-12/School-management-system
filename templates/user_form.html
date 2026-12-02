@@ -1,0 +1,13 @@
+{% extends 'base.html' %}{% block content %}
+<h1>{{ 'Edit user' if user else 'New user' }}</h1>
+<div class="card"><form method="post"><div class="form-grid">
+{% if not user %}<div><label>Username <span class="req">*</span></label><input name="username" required></div>{% endif %}
+<div><label>Full name</label><input name="full_name" value="{{ user.full_name if user else '' }}" required></div>
+<div><label>Email</label><input name="email" value="{{ user.email if user and user.email else '' }}"></div>
+<div><label>Phone</label><input name="phone" value="{{ user.phone if user and user.phone else '' }}"></div>
+<div><label>Role</label><select name="role">{% for r in roles %}<option value="{{ r }}" {{ 'selected' if user and user.role==r }}>{{ r|title }}</option>{% endfor %}</select></div>
+<div><label>Linked record ID (student / parent / teacher id)</label><input type="number" name="linked_id" value="{{ user.linked_id if user and user.linked_id else '' }}"></div>
+<div><label>{{ 'New password (leave blank to keep)' if user else 'Password' }}</label><input type="password" name="password" {{ '' if user else 'required' }}></div>
+{% if user %}<div><label>&nbsp;</label><label><input type="checkbox" name="is_active" style="width:auto" {{ 'checked' if user.is_active }}> Account active</label></div>{% endif %}
+</div><br><button class="btn">Save</button> <a class="btn btn-light" href="{{ url_for('users_page') }}">Cancel</a></form></div>
+{% endblock %}

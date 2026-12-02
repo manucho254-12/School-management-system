@@ -1,0 +1,44 @@
+{% extends 'base.html' %}{% block content %}
+<h1>Admin Dashboard</h1>
+<div class="grid g4">
+  <div class="stat"><div class="n">{{ stats.students }}</div><div class="l">Active students ({{ stats.boys }} boys / {{ stats.girls }} girls)</div></div>
+  <div class="stat"><div class="n">{{ stats.teachers }}</div><div class="l">Teachers</div></div>
+  <div class="stat"><div class="n">{{ stats.staff }}</div><div class="l">Support staff</div></div>
+  <div class="stat"><div class="n">{{ stats.classes }}</div><div class="l">Classes</div></div>
+  <div class="stat ok"><div class="n">{{ stats.collected|money }}</div><div class="l">Fees collected</div></div>
+  <div class="stat bad"><div class="n">{{ stats.outstanding|money }}</div><div class="l">Fees outstanding</div></div>
+  <div class="stat warn"><div class="n">{{ stats.expenses|money }}</div><div class="l">Expenses</div></div>
+  <div class="stat warn"><div class="n">{{ stats.pending_users }}</div><div class="l">Accounts pending approval</div></div>
+</div><br>
+<div class="grid g2">
+<div class="card"><h2>Today's Attendance Summary</h2>
+  {% if attendance.total %}<div class="bar"><div style="width:{{ attendance.pct }}%"></div></div>
+  <p>{{ attendance.present }} present, {{ attendance.absent }} absent ({{ attendance.pct }}%)</p>
+  {% else %}<p class="muted">No attendance recorded today. <a href="{{ url_for('student_attendance_page') }}">Mark attendance</a></p>{% endif %}</div>
+<div class="card"><h2>Student Statistics by Class</h2>
+  {% set mx = (per_class|map(attribute='total')|max) if per_class else 1 %}
+  {% for c in per_class %}<div class="chart-row"><span>{{ c.name }}</span><div class="bar"><div style="width:{{ (c.total * 100 / (mx or 1)) }}%"></div></div><b>{{ c.total }}</b></div>{% endfor %}</div>
+<div class="card"><h2>Fee Collection Summary (last 6 months)</h2>
+  {% set mt = (monthly|map(attribute='total')|map('float')|max) if monthly else 1 %}
+  {% for m in monthly %}<div class="chart-row"><span>{{ m.month }}</span><div class="bar"><div style="width:{{ (m.total|float * 100 / (mt or 1)) }}%"></div></div><b>{{ '{:,.0f}'.format(m.total) }}</b></div>
+  {% else %}<p class="muted">No payments yet.</p>{% endfor %}
+  <a href="{{ url_for('fees_collect') }}">Collect fees →</a></div>
+<div class="card"><h2>School Performance Overview</h2>
+  {% for p in performance %}<div class="chart-row"><span>{{ p.name }}</span><div class="bar"><div style="width:{{ p.avg_pct }}%"></div></div><b>{{ p.avg_pct }}%</b></div>
+  {% else %}<p class="muted">No exam marks entered yet.</p>{% endfor %}</div>
+<div class="card"><h2>Recent Announcements</h2>
+  {% for a in announcements %}<p><b>{{ a.title }}</b> <span class="muted">{{ a.posted_on|fdate }}</span><br>{{ a.message[:140] }}</p>{% else %}<p class="muted">None.</p>{% endfor %}
+  <a href="{{ url_for('module_add', key='announcements') }}">+ Post announcement</a></div>
+<div class="card"><h2>Upcoming Events</h2>
+  {% for e in events %}<p><b>{{ e.event_date|fdate }}</b> – {{ e.title }} <span class="muted">{{ e.venue or '' }}</span></p>{% else %}<p class="muted">No upcoming events.</p>{% endfor %}
+  <a href="{{ url_for('module_add', key='events') }}">+ Add event</a></div>
+<div class="card"><h2>Recent Payments</h2>
+  {% for p in recent_payments %}<p>{{ p.student }} – <b>{{ p.amount|money }}</b> <a href="{{ url_for('fee_receipt', pid=p.id) }}">{{ p.receipt_no }}</a></p>{% else %}<p class="muted">None.</p>{% endfor %}</div>
+<div class="card"><h2>Quick Actions</h2>
+  <a class="btn btn-sm" href="{{ url_for('module_add', key='students') }}">+ Admit student</a>
+  <a class="btn btn-sm" href="{{ url_for('module_add', key='teachers') }}">+ Add teacher</a>
+  <a class="btn btn-sm" href="{{ url_for('users_page') }}">Manage users</a>
+  <a class="btn btn-sm" href="{{ url_for('reports_index') }}">Reports</a>
+  <p class="muted">Overdue library books: {{ stats.overdue_books }}</p></div>
+</div>
+{% endblock %}

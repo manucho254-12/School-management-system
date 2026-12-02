@@ -1,0 +1,12 @@
+{% extends 'base.html' %}{% block content %}
+<h1>Student Attendance</h1>
+<form class="toolbar" method="get"><select name="class_id"><option value="">Select class...</option>{% for c in classes %}<option value="{{ c.id }}" {{ 'selected' if c.id == class_id }}>{{ c.name }}</option>{% endfor %}</select>
+<input type="date" name="att_date" value="{{ att_date }}"><button class="btn btn-light">Load</button></form>
+{% if students %}<form method="post" class="card"><input type="hidden" name="class_id" value="{{ class_id }}"><input type="hidden" name="att_date" value="{{ att_date }}">
+<div class="toolbar"><button type="button" class="btn btn-sm btn-ok" data-mark-all="Present">All present</button><button type="button" class="btn btn-sm btn-danger" data-mark-all="Absent">All absent</button></div>
+<div class="table-wrap"><table class="data"><thead><tr><th>#</th><th>Student</th><th>Status</th><th>Remark</th></tr></thead><tbody>
+{% for s in students %}{% set cur = existing.get(s.id) %}<tr><td>{{ loop.index }}</td><td>{{ s.first_name }} {{ s.last_name }}<br><small class="muted">{{ s.admission_no }}</small></td>
+<td><div class="radio-row">{% for st in ['Present','Absent','Late','Excused'] %}<label><input type="radio" name="status_{{ s.id }}" value="{{ st }}" {{ 'checked' if (cur and cur.status == st) or (not cur and st == 'Present') }}> {{ st }}</label>{% endfor %}</div></td>
+<td><input name="remark_{{ s.id }}" value="{{ cur.remarks if cur and cur.remarks else '' }}"></td></tr>{% endfor %}</tbody></table></div><br><button class="btn">Save attendance</button></form>
+{% elif class_id %}<div class="card muted">No active students in this class.</div>{% endif %}
+{% endblock %}

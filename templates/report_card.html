@@ -1,0 +1,9 @@
+{% extends 'base.html' %}{% block content %}
+<div class="doc"><div class="head"><h1>{{ school.name }}</h1><p>{{ school.address }} · {{ school.phone }}</p><h2>STUDENT REPORT CARD</h2></div>
+<p><b>Student:</b> {{ student.first_name }} {{ student.last_name }} &nbsp; <b>Adm No:</b> {{ student.admission_no }} &nbsp; <b>Class:</b> {{ student.class_name }}<br><b>Exam:</b> {{ exam.name if exam else '-' }}</p>
+<table class="data"><tr><th>Subject</th><th>Score</th><th>%</th><th>Grade</th><th>Remark</th></tr>
+{% for r in rows %}<tr><td>{{ r.subject }}</td><td>{{ r.score }}</td><td>{{ r.percent }}</td><td><b>{{ r.grade }}</b></td><td>{{ r.remark }}</td></tr>{% else %}<tr><td colspan="5" class="muted">No marks recorded.</td></tr>{% endfor %}</table>
+{% if summary %}<p><b>Total:</b> {{ summary.total }} &nbsp; <b>Average:</b> {{ summary.average }}% &nbsp; <b>Grade:</b> {{ summary.grade }} &nbsp; <b>Position:</b> {{ summary.rank }} of {{ class_size }}</p><p><i>{{ summary.remark }}</i></p>{% endif %}
+<p style="margin-top:40px">Class teacher: ______________ &nbsp; Principal: {{ school.principal }} ______________</p></div>
+<p class="center no-print"><button class="btn" onclick="window.print()">Print</button> {% if exam %}<a class="btn btn-light" href="{{ url_for('report_card', sid=student.id, eid=exam.id, format='pdf') }}">Download PDF</a>{% endif %}</p>
+{% endblock %}

@@ -1,0 +1,4 @@
+{% extends 'base.html' %}{% block content %}
+<div class="card"><h2>{{ msg.subject or '(no subject)' }}</h2><p class="muted">From {{ msg.sender_name }} to {{ msg.receiver_name }} · {{ msg.sent_at }}</p><p style="white-space:pre-wrap">{{ msg.body }}</p>
+<a class="btn" href="{{ url_for('message_compose', to=msg.sender_id, subject='Re: ' ~ (msg.subject or '')) }}">Reply</a> <a class="btn btn-light" href="{{ url_for('messages_inbox') }}">Back</a></div>
+{% endblock %}

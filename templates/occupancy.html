@@ -1,0 +1,6 @@
+{% extends 'base.html' %}{% block content %}
+<h1>Hostel Student Occupancy</h1>
+<div class="card table-wrap"><table class="data"><tr><th>Hostel</th><th>Room</th><th>Type</th><th>Occupied</th><th>Students</th><th>Status</th></tr>
+{% for r in rooms %}<tr><td>{{ r.hostel_name }}</td><td>{{ r.room_no }}</td><td>{{ r.room_type or '' }}</td><td>{{ r.used }} / {{ r.capacity }}</td><td>{{ by_room.get(r.id, [])|join(', ') }}</td><td><span class="badge {{ 'bad' if r.used >= r.capacity else 'ok' }}">{{ 'Full' if r.used >= r.capacity else 'Available' }}</span></td></tr>{% else %}<tr><td colspan="6" class="muted">No rooms.</td></tr>{% endfor %}</table></div>
+<a class="btn" href="{{ url_for('module_add', key='room_allocations') }}">+ Allocate room</a> <a class="btn btn-light" href="{{ url_for('module_add', key='hostel_visitors') }}">+ Visitor record</a>
+{% endblock %}

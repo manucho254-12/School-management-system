@@ -1,0 +1,6 @@
+{% extends 'base.html' %}{% block content %}
+<h1>{{ title }}</h1>
+<div class="toolbar"><input id="tableFilter" placeholder="Filter rows..."><span class="sp"></span>{% if export_key %}<a class="btn btn-light" href="{{ url_for('report_view', key=export_key, format='csv') }}">CSV</a><a class="btn btn-light" href="{{ url_for('report_view', key=export_key, format='pdf') }}">PDF</a>{% endif %}<button class="btn btn-light" onclick="window.print()">Print</button></div>
+<div class="card table-wrap"><table class="data filterable"><thead><tr>{% for h in headers %}<th>{{ h|pretty }}</th>{% endfor %}</tr></thead><tbody>
+{% for r in rows %}<tr>{% for h in headers %}<td>{{ r[h] if r[h] is not none else '' }}</td>{% endfor %}</tr>{% else %}<tr><td class="muted">No data.</td></tr>{% endfor %}</tbody></table></div>
+{% endblock %}

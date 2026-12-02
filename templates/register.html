@@ -1,0 +1,17 @@
+{% extends 'base.html' %}{% block title %}Register{% endblock %}
+{% block auth %}
+<h1>Create account</h1>
+<form method="post">
+  <div class="field"><label>Full name</label><input name="full_name" value="{{ form.get('full_name','') }}" required></div>
+  <div class="field"><label>Account type</label>
+    <select name="role" id="roleSel">{% for r in ['parent','student','teacher'] %}<option value="{{ r }}" {{ 'selected' if form.get('role')==r }}>{{ r|title }}</option>{% endfor %}</select></div>
+  <div class="field"><label>Admission number (students only)</label><input name="admission_no" value="{{ form.get('admission_no','') }}"></div>
+  <div class="field"><label>Username</label><input name="username" value="{{ form.get('username','') }}" required></div>
+  <div class="field"><label>Email</label><input type="email" name="email" value="{{ form.get('email','') }}"></div>
+  <div class="field"><label>Phone</label><input name="phone" value="{{ form.get('phone','') }}"></div>
+  <div class="field"><label>Password</label><input type="password" name="password" required></div>
+  <div class="field"><label>Confirm password</label><input type="password" name="confirm" required></div>
+  <button class="btn" style="width:100%">Register</button>
+</form>
+<p class="center"><a href="{{ url_for('login') }}">Back to login</a></p>
+{% endblock %}

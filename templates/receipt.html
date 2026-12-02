@@ -1,0 +1,7 @@
+{% extends 'base.html' %}{% block content %}
+<div class="doc"><div class="head"><h1>{{ school.name }}</h1><p>{{ school.address }} · {{ school.phone }}</p><h2>FEE RECEIPT</h2></div>
+<table class="data"><tr><td>Receipt No</td><td><b>{{ payment.receipt_no }}</b></td></tr><tr><td>Date</td><td>{{ payment.paid_on|fdate }}</td></tr><tr><td>Student</td><td>{{ payment.student }} ({{ payment.admission_no }})</td></tr><tr><td>Class</td><td>{{ payment.class_name or '-' }}</td></tr>
+<tr><td>Method</td><td>{{ payment.method }} {{ payment.reference or '' }}</td></tr><tr><td><b>Amount paid</b></td><td><b>{{ payment.amount|money }}</b></td></tr><tr><td>Balance after payment</td><td>{{ summary.balance|money }}</td></tr></table>
+<p style="margin-top:36px">Received by: ____________________</p></div>
+<p class="center no-print"><button class="btn" onclick="window.print()">Print</button> <a class="btn btn-light" href="{{ url_for('fee_receipt', pid=payment.id, format='pdf') }}">PDF</a></p>
+{% endblock %}

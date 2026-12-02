@@ -1,0 +1,16 @@
+{% extends 'base.html' %}{% block content %}
+<h1>Book Borrowing & Returns</h1>
+<div class="card"><h2>Issue a book</h2><form method="post"><input type="hidden" name="action" value="issue"><div class="form-grid">
+<div><label>Book</label><select name="book_id" required><option value="">--</option>{% for b in books %}<option value="{{ b.id }}">{{ b.title }} ({{ b.available }} available)</option>{% endfor %}</select></div>
+<div><label>Borrower type</label><select name="borrower_type" id="borrowerType"><option>Student</option><option>Teacher</option></select></div>
+<div id="studentBox"><label>Student</label><select name="student_id"><option value="">--</option>{% for s in students %}<option value="{{ s.id }}">{{ s.first_name }} {{ s.last_name }} ({{ s.admission_no }})</option>{% endfor %}</select></div>
+<div id="teacherBox"><label>Teacher</label><select name="teacher_id"><option value="">--</option>{% for t in teachers %}<option value="{{ t.id }}">{{ t.first_name }} {{ t.last_name }}</option>{% endfor %}</select></div>
+<div><label>Loan days</label><input type="number" name="days" value="{{ profile.loan_days }}"></div></div><br><button class="btn">Issue book</button></form></div>
+<div class="toolbar">{% for s in ['Issued','Returned'] %}<a class="btn {{ 'btn-light' if s != status }}" href="{{ url_for('library_loans', status=s) }}">{{ s }}</a>{% endfor %}</div>
+<div class="card table-wrap"><table class="data"><tr><th>Book</th><th>Borrower</th><th>Issued</th><th>Due</th><th>{{ 'Late / Fine' if status=='Issued' else 'Returned / Fine' }}</th><th></th></tr>
+{% for l in loans %}<tr><td>{{ l.title }}</td><td>{{ l.borrower_name }} <small class="muted">({{ l.borrower_type }})</small></td><td>{{ l.issue_date|fdate }}</td><td>{{ l.due_date|fdate }}</td>
+<td>{% if status=='Issued' %}{% if l.late_days %}<span class="badge bad">{{ l.late_days }} days · {{ l.fine_now|money }}</span>{% else %}<span class="badge ok">On time</span>{% endif %}{% else %}{{ l.return_date|fdate }} · {{ l.fine|money }} {% if l.fine > 0 %}{% if l.fine_paid %}<span class="badge ok">paid</span>{% else %}<span class="badge warn">unpaid</span>{% endif %}{% endif %}{% endif %}</td>
+<td>{% if status=='Issued' %}<form method="post" style="display:inline"><input type="hidden" name="action" value="return"><input type="hidden" name="loan_id" value="{{ l.id }}"><button class="btn btn-sm btn-ok">Return</button></form>
+{% elif l.fine > 0 and not l.fine_paid %}<form method="post" style="display:inline"><input type="hidden" name="action" value="pay_fine"><input type="hidden" name="loan_id" value="{{ l.id }}"><button class="btn btn-sm">Mark fine paid</button></form>{% endif %}</td></tr>
+{% else %}<tr><td colspan="6" class="muted">No records.</td></tr>{% endfor %}</table></div>
+{% endblock %}

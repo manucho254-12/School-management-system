@@ -1,0 +1,6 @@
+{% extends 'base.html' %}{% block content %}
+<h1>Backup & Restore</h1>
+<div class="grid g2"><div class="card"><h2>Create backup</h2><form method="post"><input type="hidden" name="action" value="create"><button class="btn">Create backup now</button></form>
+<h2 style="margin-top:16px">Existing backups</h2>{% for f in files %}<p><a href="{{ url_for('backup_download', name=f) }}">{{ f }}</a></p>{% else %}<p class="muted">None yet.</p>{% endfor %}</div>
+<div class="card"><h2>Restore</h2><p class="muted">Replaces ALL data with the backup. You will be logged out.</p><form method="post" enctype="multipart/form-data"><input type="hidden" name="action" value="restore"><div class="field"><label>Backup file (.json)</label><input type="file" name="file" accept=".json" required></div><br><div><label>Type RESTORE to confirm</label><input name="confirm"></div><br><button class="btn btn-danger">Restore</button></form></div></div>
+{% endblock %}

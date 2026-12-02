@@ -1,0 +1,7 @@
+{% extends 'base.html' %}{% block content %}
+<div class="doc" style="border:6px double var(--primary)"><div class="head"><h1>{{ school.name }}</h1><p>{{ school.address }}</p><h2>{{ cert.cert_type|upper }}</h2></div>
+<p>Ref: <b>{{ cert.ref_no }}</b> &nbsp; Date: {{ cert.issue_date|fdate }}</p>
+<p style="font-size:17px;line-height:1.8">This is to certify that <b>{{ cert.student }}</b> (Admission No. {{ cert.admission_no }}), of class {{ cert.class_name or '-' }}, {{ cert.details or 'has been a student of this school.' }}</p>
+<p style="margin-top:50px">{{ school.principal }}<br>Principal ______________ &nbsp; Official stamp</p></div>
+<p class="center no-print"><button class="btn" onclick="window.print()">Print</button> <a class="btn btn-light" href="{{ url_for('certificate_view', cid=cert.id, format='pdf') }}">PDF</a></p>
+{% endblock %}

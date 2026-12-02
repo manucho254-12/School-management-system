@@ -1,0 +1,13 @@
+{% extends 'base.html' %}{% block content %}
+<h1>Collect Fees</h1>
+<form class="toolbar" method="get"><input name="q" placeholder="Search by name or admission no." value="{{ q }}"><button class="btn btn-light">Find student</button></form>
+{% if matches %}<div class="card"><h2>Select student</h2>{% for s in matches %}<p><a href="{{ url_for('fees_collect', student_id=s.id) }}">{{ s.first_name }} {{ s.last_name }}</a> – {{ s.admission_no }} ({{ s.class_name or 'no class' }})</p>{% endfor %}</div>{% endif %}
+{% if student %}<div class="grid g2"><div class="card"><h2>{{ student.first_name }} {{ student.last_name }}</h2><p class="muted">{{ student.admission_no }} · {{ student.class_name }}</p>
+<table class="data"><tr><td>Tuition & school fees</td><td class="right">{{ summary.structure|money }}</td></tr><tr><td>Hostel</td><td class="right">{{ summary.hostel|money }}</td></tr><tr><td>Transport</td><td class="right">{{ summary.transport|money }}</td></tr>
+<tr><td><b>Total billed</b></td><td class="right"><b>{{ summary.billed|money }}</b></td></tr><tr><td>Total paid</td><td class="right">{{ summary.paid|money }}</td></tr><tr><td><b>Balance</b></td><td class="right"><b>{{ summary.balance|money }}</b></td></tr></table></div>
+<div class="card"><h2>Record payment</h2><form method="post"><input type="hidden" name="student_id" value="{{ student.id }}"><div class="form-grid">
+<div><label>Amount (KES) *</label><input type="number" step="0.01" name="amount" required></div>
+<div><label>Method</label><select name="method"><option>Cash</option><option>M-Pesa</option><option>Bank</option><option>Cheque</option></select></div>
+<div><label>Reference / M-Pesa code</label><input name="reference"></div><div><label>Date</label><input type="date" name="paid_on" value="{{ today }}"></div>
+<div class="full"><label>Note</label><input name="note"></div></div><br><button class="btn btn-ok">Save & generate receipt</button></form></div></div>{% endif %}
+{% endblock %}

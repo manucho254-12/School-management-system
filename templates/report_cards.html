@@ -1,0 +1,7 @@
+{% extends 'base.html' %}{% block content %}
+<h1>Report Cards</h1>
+<form class="toolbar" method="get"><select name="exam_id" required><option value="">Exam...</option>{% for e in exams %}<option value="{{ e.id }}" {{ 'selected' if e.id==exam_id }}>{{ e.name }}</option>{% endfor %}</select>
+<select name="class_id" required><option value="">Class...</option>{% for c in classes %}<option value="{{ c.id }}" {{ 'selected' if c.id==class_id }}>{{ c.name }}</option>{% endfor %}</select><button class="btn btn-light">Show</button></form>
+{% if exam %}<div class="card table-wrap"><table class="data"><tr><th>Pos</th><th>Student</th><th>Total</th><th>Avg %</th><th>Grade</th><th></th></tr>
+{% for r in results %}<tr><td>{{ r.rank }}</td><td>{{ r.name }}</td><td>{{ r.total }}</td><td>{{ r.average }}</td><td>{{ r.grade }}</td><td><a class="btn btn-sm" href="{{ url_for('report_card', sid=r.student_id, eid=exam.id) }}">View</a> <a class="btn btn-sm btn-light" href="{{ url_for('report_card', sid=r.student_id, eid=exam.id, format='pdf') }}">PDF</a></td></tr>{% else %}<tr><td colspan="6" class="muted">No results.</td></tr>{% endfor %}</table></div>{% endif %}
+{% endblock %}

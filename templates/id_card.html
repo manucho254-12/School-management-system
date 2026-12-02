@@ -1,0 +1,6 @@
+{% extends 'base.html' %}{% block content %}
+<div class="idcard"><div class="top"><b>{{ school.name }}</b><br><small>STUDENT ID CARD</small></div>
+<div class="body">{% if student.photo %}<img src="{{ url_for('static', filename='uploads/' ~ student.photo) }}">{% else %}<div style="font-size:64px">🎓</div>{% endif %}
+<h2>{{ student.first_name }} {{ student.last_name }}</h2><p><b>ID:</b> {{ student.student_id }}<br><b>Adm No:</b> {{ student.admission_no }}<br><b>Class:</b> {{ student.class_name or '-' }}</p></div></div>
+<p class="center no-print"><button class="btn" onclick="window.print()">Print</button></p>
+{% endblock %}

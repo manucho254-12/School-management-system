@@ -1,0 +1,9 @@
+{% extends 'base.html' %}{% block content %}
+<h1>Teacher Attendance</h1>
+<form class="toolbar" method="get"><input type="date" name="att_date" value="{{ att_date }}"><button class="btn btn-light">Load</button></form>
+<form method="post" class="card"><input type="hidden" name="att_date" value="{{ att_date }}"><div class="table-wrap"><table class="data"><thead><tr><th>Teacher</th><th>Status</th><th>Time in</th><th>Remark</th></tr></thead><tbody>
+{% for t in teachers %}{% set cur = existing.get(t.id) %}<tr><td>{{ t.first_name }} {{ t.last_name }}</td>
+<td><div class="radio-row">{% for st in ['Present','Absent','Late','Excused'] %}<label><input type="radio" name="status_{{ t.id }}" value="{{ st }}" {{ 'checked' if (cur and cur.status == st) or (not cur and st == 'Present') }}> {{ st }}</label>{% endfor %}</div></td>
+<td><input type="time" name="time_{{ t.id }}" value="{{ cur.time_in|inputval if cur else '' }}"></td><td><input name="remark_{{ t.id }}" value="{{ cur.remarks if cur and cur.remarks else '' }}"></td></tr>
+{% else %}<tr><td colspan="4" class="muted">No active teachers.</td></tr>{% endfor %}</tbody></table></div><br><button class="btn">Save</button></form>
+{% endblock %}

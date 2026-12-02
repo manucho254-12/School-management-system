@@ -1,0 +1,5 @@
+{% extends 'base.html' %}{% block content %}
+<h1>Reports</h1><div class="grid g4">
+{% for k, t in reports.items() %}<div class="card"><h2>{{ t }}</h2><a class="btn btn-sm" href="{{ url_for('report_view', key=k) }}">View</a> <a class="btn btn-sm btn-light" href="{{ url_for('report_view', key=k, format='pdf') }}">PDF</a> <a class="btn btn-sm btn-light" href="{{ url_for('report_view', key=k, format='csv') }}">CSV</a></div>{% endfor %}
+<div class="card"><h2>Custom Report</h2><a class="btn btn-sm" href="{{ url_for('report_custom') }}">Build report</a></div></div>
+{% endblock %}

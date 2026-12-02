@@ -1,0 +1,9 @@
+{% extends 'base.html' %}{% block content %}
+<h1>Timetable</h1>
+{% if not restricted %}<form class="toolbar" method="get"><select name="class_id"><option value="">By class...</option>{% for c in classes %}<option value="{{ c.id }}" {{ 'selected' if c.id==class_id }}>{{ c.name }}</option>{% endfor %}</select>
+<select name="teacher_id"><option value="">By teacher...</option>{% for t in teachers %}<option value="{{ t.id }}" {{ 'selected' if t.id==teacher_id }}>{{ t.first_name }} {{ t.last_name }}</option>{% endfor %}</select><button class="btn btn-light">Show</button><span class="sp"></span><button type="button" class="btn btn-light" onclick="window.print()">Print</button></form>{% endif %}
+<div class="card table-wrap"><table class="data tt"><thead><tr><th>Period</th>{% for d in days %}<th>{{ d }}</th>{% endfor %}</tr></thead><tbody>
+{% for p in periods %}<tr><td><b>{{ p }}</b><br><small>{{ times[p-1][0] if p <= times|length }}</small></td>
+{% for d in days %}{% set e = grid[p].get(d) %}<td>{% if e %}<b>{{ e.subject_name }}</b><br><small>{{ e.teacher_name or '' }}{% if teacher_id %} · {{ e.class_name }}{% endif %}</small>{% endif %}</td>{% endfor %}</tr>
+{% else %}<tr><td colspan="6" class="muted center">No timetable found. Choose a class or generate one.</td></tr>{% endfor %}</tbody></table></div>
+{% endblock %}

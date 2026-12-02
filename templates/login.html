@@ -1,0 +1,10 @@
+{% extends 'base.html' %}{% block title %}Login{% endblock %}
+{% block auth %}
+<h1>🎓 {{ school.name if school else 'School' }}</h1><p class="center muted">School Management System</p>
+<form method="post">
+  <div class="field"><label>Username or email</label><input name="username" required autofocus></div>
+  <div class="field"><label>Password</label><input type="password" name="password" required></div>
+  <button class="btn" style="width:100%">Login</button>
+</form>
+<p class="center"><a href="{{ url_for('forgot_password') }}">Forgot password?</a> · <a href="{{ url_for('register') }}">Create account</a></p>
+{% endblock %}

@@ -1,0 +1,13 @@
+{% extends 'base.html' %}{% block content %}
+<h1>Attendance Reports</h1>
+<form class="toolbar" method="get">
+<select name="kind"><option value="student" {{ 'selected' if kind=='student' }}>Students</option><option value="teacher" {{ 'selected' if kind=='teacher' }}>Teachers</option></select>
+<select name="period">{% for p in ['daily','weekly','monthly'] %}<option value="{{ p }}" {{ 'selected' if p==period }}>{{ p|title }}</option>{% endfor %}</select>
+<input type="date" name="ref" value="{{ ref }}">
+<select name="class_id"><option value="">All classes</option>{% for c in classes %}<option value="{{ c.id }}" {{ 'selected' if c.id==class_id }}>{{ c.name }}</option>{% endfor %}</select>
+<button class="btn btn-light">Show</button><span class="sp"></span>
+<a class="btn btn-light" href="{{ request.full_path }}&format=csv">CSV</a><a class="btn btn-light" href="{{ request.full_path }}&format=pdf">PDF</a></form>
+<p class="muted">Period: {{ start|fdate }} to {{ end|fdate }}</p>
+<div class="card table-wrap"><table class="data"><thead><tr>{% for h in headers %}<th>{{ h|pretty }}</th>{% endfor %}</tr></thead><tbody>
+{% for r in rows %}<tr>{% for h in headers %}<td>{{ r[h] if r[h] is not none else '' }}</td>{% endfor %}</tr>{% else %}<tr><td class="muted">No data</td></tr>{% endfor %}</tbody></table></div>
+{% endblock %}

@@ -1,0 +1,7 @@
+{% extends 'base.html' %}{% block title %}Forgot password{% endblock %}
+{% block auth %}
+<h1>Reset password</h1>
+<form method="post"><div class="field"><label>Username or email</label><input name="username" required></div><button class="btn" style="width:100%">Get reset link</button></form>
+{% if link %}<div class="flash info" style="margin-top:14px;word-break:break-all">Reset link (valid 1 hour):<br><a href="{{ link }}">{{ link }}</a></div>{% endif %}
+<p class="center"><a href="{{ url_for('login') }}">Back to login</a></p>
+{% endblock %}

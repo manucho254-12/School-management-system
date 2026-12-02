@@ -1,0 +1,14 @@
+{% extends 'base.html' %}{% block content %}
+<h1>Student Promotion, Demotion, Transfer & Graduation</h1>
+<form class="toolbar" method="get"><select name="from_class" onchange="this.form.submit()"><option value="">Select current class...</option>{% for c in classes %}<option value="{{ c.id }}" {{ 'selected' if c.id == from_class }}>{{ c.name }}</option>{% endfor %}</select></form>
+{% if students %}<form method="post" class="card"><input type="hidden" name="from_class" value="{{ from_class }}">
+<div class="table-wrap"><table class="data"><thead><tr><th><input type="checkbox" id="checkAll" style="width:auto"></th><th>Adm No</th><th>Name</th></tr></thead><tbody>
+{% for s in students %}<tr><td><input type="checkbox" class="rowcheck" name="student_ids" value="{{ s.id }}" style="width:auto"></td><td>{{ s.admission_no }}</td><td>{{ s.first_name }} {{ s.last_name }}</td></tr>{% endfor %}</tbody></table></div><br>
+<div class="form-grid"><div><label>Action</label><select name="action" id="moveAction"><option value="promote">Promote to next class</option><option value="demote">Demote</option><option value="transfer">Transfer out of school</option><option value="graduate">Graduate</option></select></div>
+<div id="toClassBox"><label>Destination class</label><select name="to_class"><option value="">--</option>{% for c in classes %}<option value="{{ c.id }}">{{ c.name }}</option>{% endfor %}</select></div>
+<div id="schoolBox"><label>Transferring to (school)</label><input name="school_to"></div>
+<div class="full"><label>Note</label><input name="note"></div></div><br><button class="btn">Apply to selected students</button></form>
+{% elif from_class %}<div class="card muted">No active students in this class.</div>{% endif %}
+<div class="card"><h2>Recent movements</h2><div class="table-wrap"><table class="data"><tr><th>Date</th><th>Student</th><th>Action</th><th>From</th><th>To</th><th>Note</th></tr>
+{% for h in history %}<tr><td>{{ h.action_date|fdate }}</td><td>{{ h.student }}</td><td><span class="badge">{{ h.action }}</span></td><td>{{ h.from_name or '' }}</td><td>{{ h.to_name or h.school_to or '' }}</td><td>{{ h.note or '' }}</td></tr>{% else %}<tr><td colspan="6" class="muted">None yet</td></tr>{% endfor %}</table></div></div>
+{% endblock %}

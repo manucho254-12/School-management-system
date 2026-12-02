@@ -1,0 +1,23 @@
+{% extends 'base.html' %}{% block title %}{{ module.title }}{% endblock %}{% block content %}
+<h1>{{ 'Edit' if editing else 'Add' }} – {{ module.title }}</h1>
+<div class="card"><form method="post" enctype="multipart/form-data"><div class="form-grid">
+{% for name, label, ftype, req, extra in module.fields %}
+  {% set val = values.get(name) %}
+  {% if ftype == 'auto' %}
+    {% if editing %}<div><label>{{ label }}</label><input value="{{ val or '' }}" disabled></div>{% else %}<div><label>{{ label }}</label><input value="(generated automatically)" disabled></div>{% endif %}
+  {% else %}
+  <div class="{{ 'full' if ftype == 'textarea' }}"><label>{{ label }} {% if req %}<span class="req">*</span>{% endif %}</label>
+  {% if ftype == 'textarea' %}<textarea name="{{ name }}" rows="4" {{ 'required' if req }}>{{ val or '' }}</textarea>
+  {% elif ftype == 'select' %}<select name="{{ name }}" {{ 'required' if req }}><option value="">-- select --</option>{% for o in extra %}<option value="{{ o }}" {{ 'selected' if val == o }}>{{ o }}</option>{% endfor %}</select>
+  {% elif ftype == 'ref' %}<select name="{{ name }}" {{ 'required' if req }}><option value="">-- select --</option>{% for o in options[name] %}<option value="{{ o.id }}" {{ 'selected' if val == o.id }}>{{ o.label }}</option>{% endfor %}</select>
+  {% elif ftype == 'file' %}<input type="file" name="{{ name }}">{% if val %}<small class="muted">Current: <a href="{{ url_for('static', filename='uploads/' ~ val) }}" target="_blank">{{ val }}</a></small>{% endif %}
+  {% elif ftype == 'number' %}<input type="number" name="{{ name }}" value="{{ val|inputval }}" {{ 'required' if req }}>
+  {% elif ftype == 'decimal' %}<input type="number" step="0.01" name="{{ name }}" value="{{ val|inputval }}" {{ 'required' if req }}>
+  {% elif ftype == 'date' %}<input type="date" name="{{ name }}" value="{{ val|inputval }}" {{ 'required' if req }}>
+  {% elif ftype == 'time' %}<input type="time" name="{{ name }}" value="{{ val|inputval }}" {{ 'required' if req }}>
+  {% elif ftype == 'email' %}<input type="email" name="{{ name }}" value="{{ val or '' }}" {{ 'required' if req }}>
+  {% else %}<input type="text" name="{{ name }}" value="{{ val or '' }}" {{ 'required' if req }}>{% endif %}
+  </div>{% endif %}
+{% endfor %}
+</div><br><button class="btn">Save</button> <a class="btn btn-light" href="{{ url_for('module_list', key=key) }}">Cancel</a></form></div>
+{% endblock %}

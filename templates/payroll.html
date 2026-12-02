@@ -1,0 +1,12 @@
+{% extends 'base.html' %}{% block content %}
+<h1>Payroll</h1>
+<form class="toolbar" method="get"><input type="month" name="month" value="{{ month }}"><button class="btn btn-light">Show</button></form>
+<form method="post" class="toolbar"><input type="hidden" name="month" value="{{ month }}"><input type="hidden" name="action" value="generate"><button class="btn">Generate payroll for {{ month }}</button><span class="muted">Total net: <b>{{ total|money }}</b></span></form>
+<div class="card table-wrap"><table class="data"><tr><th>Name</th><th>Type</th><th>Basic</th><th>Allowances</th><th>Deductions</th><th>Net</th><th>Status</th><th></th></tr>
+{% for r in rows %}<tr><form method="post"><input type="hidden" name="month" value="{{ month }}"><input type="hidden" name="pid" value="{{ r.id }}"><td>{{ r.person_name }}</td><td>{{ r.person_type }}</td><td>{{ r.basic|money }}</td>
+<td style="width:120px">{% if r.status != 'Paid' %}<input type="number" step="0.01" name="allowances" value="{{ r.allowances }}">{% else %}{{ r.allowances|money }}{% endif %}</td>
+<td style="width:120px">{% if r.status != 'Paid' %}<input type="number" step="0.01" name="deductions" value="{{ r.deductions }}">{% else %}{{ r.deductions|money }}{% endif %}</td><td><b>{{ r.net_pay|money }}</b></td>
+<td><span class="badge {{ 'ok' if r.status=='Paid' else 'warn' }}">{{ r.status }}</span></td><td style="white-space:nowrap">
+{% if r.status != 'Paid' %}<button name="action" value="adjust" class="btn btn-sm btn-light">Update</button> <button name="action" value="pay" class="btn btn-sm btn-ok">Pay</button>{% endif %} <a class="btn btn-sm btn-light" href="{{ url_for('payslip', pid=r.id) }}">Payslip</a></td></form></tr>
+{% else %}<tr><td colspan="8" class="muted">No payroll for this month. Set salaries in Teacher/Staff records, then generate.</td></tr>{% endfor %}</table></div>
+{% endblock %}

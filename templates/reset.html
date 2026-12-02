@@ -1,0 +1,6 @@
+{% extends 'base.html' %}{% block title %}New password{% endblock %}
+{% block auth %}
+<h1>Choose a new password</h1>
+<form method="post"><div class="field"><label>New password</label><input type="password" name="password" required></div>
+<div class="field"><label>Confirm</label><input type="password" name="confirm" required></div><button class="btn" style="width:100%">Save password</button></form>
+{% endblock %}

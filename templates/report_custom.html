@@ -1,0 +1,6 @@
+{% extends 'base.html' %}{% block content %}
+<h1>Custom Report</h1>
+<div class="card"><form method="get" class="toolbar"><select name="table" onchange="this.form.submit()"><option value="">Choose data...</option>{% for k, m in available.items() %}<option value="{{ k }}" {{ 'selected' if k==table }}>{{ m.title }}</option>{% endfor %}</select></form>
+{% if module %}<form method="post"><input type="hidden" name="table" value="{{ table }}"><p><b>Choose columns:</b></p><div class="radio-row">{% for f in module.fields if f[2] != 'file' %}<label><input type="checkbox" name="cols" value="{{ f[0] }}" checked> {{ f[1] }}</label>{% endfor %}</div><br>
+<div class="toolbar"><input name="q" placeholder="Optional search text"><select name="format"><option value="html">Show on screen</option><option value="pdf">PDF</option><option value="csv">CSV</option></select><button class="btn">Generate</button></div></form>{% endif %}</div>
+{% endblock %}

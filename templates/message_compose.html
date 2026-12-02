@@ -1,0 +1,5 @@
+{% extends 'base.html' %}{% block content %}
+<h1>New Message</h1>
+<div class="card"><form method="post"><div class="form-grid"><div><label>To</label><select name="receiver_id" required><option value="">--</option>{% for r in recipients %}<option value="{{ r.id }}" {{ 'selected' if r.id==to }}>{{ r.full_name }} ({{ r.role }})</option>{% endfor %}</select></div>
+<div><label>Subject</label><input name="subject" value="{{ subject }}"></div><div class="full"><label>Message</label><textarea name="body" rows="6" required></textarea></div></div><br><button class="btn">Send</button></form></div>
+{% endblock %}

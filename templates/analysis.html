@@ -1,0 +1,11 @@
+{% extends 'base.html' %}{% block content %}
+<h1>Results Analysis</h1>
+<form class="toolbar" method="get"><select name="exam_id" required><option value="">Exam...</option>{% for e in exams %}<option value="{{ e.id }}" {{ 'selected' if e.id==exam_id }}>{{ e.name }}</option>{% endfor %}</select>
+<select name="class_id"><option value="">All classes</option>{% for c in classes %}<option value="{{ c.id }}" {{ 'selected' if c.id==class_id }}>{{ c.name }}</option>{% endfor %}</select><button class="btn btn-light">Analyse</button></form>
+{% if exam and stats %}<div class="grid g4"><div class="stat"><div class="n">{{ class_mean }}%</div><div class="l">Overall mean</div></div><div class="stat"><div class="n">{{ top|length and top[0].name }}</div><div class="l">Top student</div></div></div><br>
+<div class="grid g2"><div class="card table-wrap"><h2>Subject performance</h2><table class="data"><tr><th>Subject</th><th>Mean %</th><th>Highest</th><th>Lowest</th><th>Pass rate</th></tr>
+{% for s in stats %}<tr><td>{{ s.subject }}</td><td>{{ s.mean }}</td><td>{{ s.highest }}</td><td>{{ s.lowest }}</td><td>{{ s.pass_rate }}%</td></tr>{% endfor %}</table></div>
+<div class="card"><h2>Grade distribution</h2>{% for g, n in distribution.items() %}<div class="chart-row"><span>{{ g }}</span><div class="bar"><div style="width:{{ n * 100 / (distribution.values()|sum) }}%"></div></div><b>{{ n }}</b></div>{% endfor %}
+<h2>Top 5</h2>{% for r in top %}<p>{{ r.rank }}. {{ r.name }} – {{ r.average }}% ({{ r.grade }})</p>{% endfor %}</div></div>
+{% elif exam %}<div class="card muted">No marks for this selection.</div>{% endif %}
+{% endblock %}
